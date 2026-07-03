@@ -1,0 +1,98 @@
+index.html
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>سيرين & محمد</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-content: center;
+            align-items: center;
+            height: 100vh;
+            background: linear-gradient(135deg, #ffe5ec, #ffb3c6);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            text-align: center;
+            color: #4a001a;
+            flex-direction: column;
+        }
+        .container {
+            background-color: rgba(255, 255, 255, 0.9);
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            max-width: 80%;
+        }
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+        .heart {
+            color: #ff4d6d;
+            font-size: 4rem;
+            animation: beat 1s infinite alternate;
+            margin: 20px 0;
+        }
+        p {
+            font-size: 1.3rem;
+            line-height: 1.6;
+        }
+        @keyframes beat {
+            to { transform: scale(1.1); }
+        }
+        #content {
+            display: none;
+        }
+        input {
+            padding: 10px;
+            font-size: 1rem;
+            border-radius: 10px;
+            border: 2px solid #ff4d6d;
+            text-align: center;
+            outline: none;
+        }
+        button {
+            padding: 10px 20px;
+            font-size: 1rem;
+            background-color: #ff4d6d;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            margin-top: 10px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="login-box" class="container">
+        <h2>أدخل كلمة السر لرؤية الرسالة ❤️</h2>
+        <input type="password" id="password-input" placeholder="اكتب love هنا">
+        <br>
+        <button onclick="checkPassword()">دخول</button>
+    </div>
+
+    <div id="content" class="container">
+        <h1>سيرين <span style="color: #ff4d6d;">❤️</span> محمد</h1>
+        <div class="heart">❤️</div>
+        <p>وجودك في حياتي هو أجمل هدية من ربنا، الله يحميك ويخلينا لبعض دائماً وأبداً.</p>
+    </div>
+
+    <script>
+        function checkPassword() {
+            const password = document.getElementById('password-input').value;
+            if (password.toLowerCase() === 'love') {
+                document.getElementById('login-box').style.display = 'none';
+                document.getElementById('content').style.display = 'block';
+            } else {
+                alert('كلمة السر خاطئة، حاول مجدداً! 😉');
+            }
+        }
+    </script>
+
+</body>
+</html>
